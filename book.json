@@ -1,0 +1,9 @@
+{
+  "title": "Flumiggy CreatorGarage",
+  "description": "Public documentation for the Flumiggy CreatorGarage FiveM ESX resource.",
+  "language": "en",
+  "structure": {
+    "readme": "README.md",
+    "summary": "SUMMARY.md"
+  }
+}

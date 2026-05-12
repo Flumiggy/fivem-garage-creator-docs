@@ -1,20 +1,12 @@
-# Datenbank
+# Database
 
-Die SQL-Definition liegt in `Flumiggy_Garage_complete.sql`.
+Die SQL-Struktur liegt in `Flumiggy_Garage_complete.sql`.
 
 ## Tabellen
 
-- `rw_garages`
-- `rw_garage_points`
-- `owned_vehicles`
+### `rw_garages`
 
-## `rw_garages`
-
-Speichert die Garagenarten:
-
-- `garage`
-- `impound`
-- `insurance`
+Speichert die uebergeordneten Garagen, Abschlepphoefe und Versicherungen.
 
 Wichtige Felder:
 
@@ -24,13 +16,9 @@ Wichtige Felder:
 - `garage_type`
 - `active`
 
-## `rw_garage_points`
+### `rw_garage_points`
 
-Speichert die Punkte:
-
-- `open`
-- `store`
-- `spawn`
+Speichert die konkreten Punkte eines Standorts.
 
 Wichtige Felder:
 
@@ -45,9 +33,11 @@ Wichtige Felder:
 - `display_type`
 - `ped_model`
 
-## `owned_vehicles`
+### `owned_vehicles`
 
-Zusatzspalten fuer den Garage-Workflow:
+Hier werden die Fahrzeuginfos erweitert.
+
+Wichtige Felder:
 
 - `rw_state`
 - `rw_garage`
@@ -58,4 +48,19 @@ Zusatzspalten fuer den Garage-Workflow:
 - `damage`
 - `body_damage`
 - `engine_damage`
+
+## Datenlogik
+
+- `rw_state = stored` bedeutet in der Garage
+- `rw_state = out` bedeutet draussen
+- `rw_state = impounded` bedeutet abgeschleppt
+- `rw_state = destroyed` bedeutet zerstört
+
+## Warum das wichtig ist
+
+Mit dieser Trennung kann die Resource:
+
+- Fahrzeuge nur in der richtigen Garage zeigen
+- draussen stehende Fahrzeuge persistent halten
+- Kosten fuer Verwahrung und Versicherung sauber berechnen
 

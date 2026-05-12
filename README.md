@@ -2,11 +2,22 @@
 
 Public documentation for `Flumiggy_CreatorGarage`.
 
-This repo is shaped like a small GitBook-style docs site:
+This repository is written in a GitBook-friendly style:
 
 - one landing page
 - one table of contents
 - one markdown file per topic
+- one file per feature area
+
+## What This Is
+
+`Flumiggy_CreatorGarage` is an ESX garage resource with:
+
+- garage, impound, and insurance support
+- a garage creator for placing points ingame
+- vehicle type separation
+- persistent out-vehicle handling
+- NUI-based browsing with vehicle images
 
 ## Start Here
 
@@ -19,9 +30,17 @@ This repo is shaped like a small GitBook-style docs site:
 - [Troubleshooting](troubleshooting.md)
 - [Changelog](changelog.md)
 
-## What This Covers
+## Reading Order
 
-The docs explain the ESX garage resource, the creator flow, the database schema, the important commands, and the server/client integration points.
+If you are new to the resource, read the pages in this order:
+
+1. `Installation`
+2. `Configuration`
+3. `Garage Creator`
+4. `Commands`
+5. `Events & Exports`
+6. `Database`
+7. `Troubleshooting`
 
 ## Repo Shape
 
@@ -29,6 +48,7 @@ The docs explain the ESX garage resource, the creator flow, the database schema,
 Flumiggy_CreatorGarage-Docs/
 |-- README.md
 |-- SUMMARY.md
+|-- book.json
 |-- installation.md
 |-- configuration.md
 |-- creator.md
@@ -38,3 +58,7 @@ Flumiggy_CreatorGarage-Docs/
 |-- troubleshooting.md
 `-- changelog.md
 ```
+
+## Codebase Link
+
+The resource itself lives in the private repo. This docs repo only contains public-facing documentation.

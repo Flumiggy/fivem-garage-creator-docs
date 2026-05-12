@@ -1,39 +1,58 @@
-# Konfiguration
+# Configuration
 
 Die zentrale Konfiguration liegt in `shared/config.lua`.
 
-## Wichtige Werte
+## Core Settings
 
-- `Config.ESXResource`
-- `Config.VehicleKeysResource`
-- `Config.UseVehicleKeys`
-- `Config.CreatorCommand`
-- `Config.OpenKey`
-- `Config.Blips`
-- `Config.State`
-- `Config.WarpIntoVehicle`
-- `Config.SpawnVehicleLocked`
-- `Config.ImpoundCommandDistance`
-- `Config.TowJobs`
-- `Config.DefaultGarageByType`
+- `Config.ESXResource` bestimmt, welche ESX-Resource genutzt wird.
+- `Config.VehicleKeysResource` ist der Name der externen Schluessel-Resource.
+- `Config.UseVehicleKeys` aktiviert die Schluessel-Pruefung.
+- `Config.CreatorCommand` definiert den Creator-Befehl.
+- `Config.OpenKey` ist die Interaktionstaste.
 
-## Fahrzeugschluessel
+## Verhalten der Fahrzeuge
 
-Wenn `Config.UseVehicleKeys = true`, prueft die Resource neben dem Fahrzeugbesitzer auch die Schluessel-Logik der externen Vehicle-Keys-Resource.
+- `Config.WarpIntoVehicle` steuert, ob der Spieler beim Spawn direkt ins Fahrzeug gesetzt wird.
+- `Config.SpawnVehicleLocked` steuert, ob das Fahrzeug nach dem Spawn verschlossen ist.
+- `Config.RespawnOutVehiclesAfterRestart` bestimmt, ob draussen stehende Fahrzeuge nach einem Restart wiederhergestellt werden.
+- `Config.OutVehiclePositionSaveInterval` definiert, wie oft die Position im Hintergrund gesichert wird.
+- `Config.RecoverOutVehiclesOnStart` sollte fuer persistente Out-Fahrzeuge deaktiviert bleiben.
 
-## Auspark-Verhalten
+## Open Point Verhalten
 
-- `Config.RespawnOutVehiclesAfterRestart` steuert, ob ausgeparkte Fahrzeuge persistent bleiben.
-- `Config.OutVehiclePositionSaveInterval` sichert den Zustand waehrend der Fahrt.
-- `Config.RecoverOutVehiclesOnStart` sollte fuer persistente Out-Fahrzeuge `false` bleiben.
+- `Config.OpenPoint.DefaultDisplayType` legt fest, ob Punkte standardmaessig als Marker oder NPC erscheinen.
+- `Config.OpenPoint.DefaultPedModel` ist das Standard-Ped fuer NPC-Open-Points.
+- `Config.OpenPoint.PedSpawnDistance` bestimmt, ab wann NPCs geladen werden.
+- `Config.OpenPoint.PedZOffset` hilft, wenn NPCs zu hoch oder zu tief stehen.
 
 ## Blips
 
-Mit `Config.Blips` kannst du die Anzeige fuer:
+`Config.Blips` steuert die Kartenmarkierungen fuer:
 
 - Garage
 - Abschlepphof
 - Versicherung
 
-steuern.
+## Preise
+
+`Config.Prices` enthaelt die Kosten fuer:
+
+- Impound
+- Insurance
+
+jeweils getrennt nach Fahrzeugtyp.
+
+## Berechtigungen
+
+`Config.CreatorGroups` bestimmt, wer den Creator oeffnen darf.
+
+## Tow Jobs
+
+`Config.TowJobs` legt fest, welche Jobs Fahrzeuge verwahren duerfen.
+
+## Empfehlung fuer den Alltag
+
+- Aendere zuerst nur Werte in `config.lua`
+- teste jede Aenderung ingame
+- schreibe nur dann tiefer in den Code, wenn das Verhalten wirklich angepasst werden muss
 
